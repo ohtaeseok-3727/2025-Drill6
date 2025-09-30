@@ -53,6 +53,14 @@ class Ball:
         self.image1 = load_image('ball21X21.png')
         self.image2 = load_image('ball41X41.png')
         self.sizetype = random.randint(1, 2)
+    def update(self):
+        if self.y > 60:
+            self.y -= self.speed
+    def draw(self):
+        if self.sizetype == 1:
+            self.image1.draw(self.x, self.y)
+        else:
+            self.image2.draw(self.x, self.y)
 
 def reset_world():
     global running
