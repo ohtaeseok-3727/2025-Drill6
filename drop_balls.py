@@ -47,6 +47,13 @@ class Zombie:
                              self.x, self.y, frame_width//2, frame_height//2)
     pass
 
+class Ball:
+    def __init__(self):
+        self.x, self.y, self.speed = random.randint(100, 700), 599, random.randint(1, 10)
+        self.image1 = load_image('ball21X21.png')
+        self.image2 = load_image('ball41X41.png')
+        self.sizetype = random.randint(1, 2)
+
 def reset_world():
     global running
     global  world
@@ -55,9 +62,11 @@ def reset_world():
     grass=Grass()
     boy = Boy()
     zombie = Zombie()
+    ball = Ball()
     world.append(grass)
     world.append(boy)
     world.append(zombie)
+    world.append(ball)
 
 def update_world():
     for game_object in world:
