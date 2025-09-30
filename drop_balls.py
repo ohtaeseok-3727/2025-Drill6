@@ -54,7 +54,7 @@ class Ball:
         self.image2 = load_image('ball41X41.png')
         self.sizetype = random.randint(1, 2)
     def update(self):
-        if self.y > 60:
+        if self.y > 70:
             self.y -= self.speed
     def draw(self):
         if self.sizetype == 1:
@@ -64,13 +64,14 @@ class Ball:
 
 def reset_world():
     global running
-    global  world, balls
+    global  world
     world = []
     running = True
     grass=Grass()
     boy = Boy()
     zombie = Zombie()
-    balls = [Ball() for i in range(20)]
+    ball = [Ball() for i in range(20)]
+    world.extend(ball)
     world.append(grass)
     world.append(boy)
     world.append(zombie)
@@ -78,16 +79,12 @@ def reset_world():
 def update_world():
     for game_object in world:
         game_object.update()
-    for ball in balls:
-        ball.update()
     pass
 
 def render_world():
     clear_canvas()
     for game_object in world:
         game_object.draw()
-    for ball in balls:
-        ball.draw()
     update_canvas()
 
 open_canvas(World_w, World_h)
