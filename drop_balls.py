@@ -49,7 +49,7 @@ class Zombie:
 
 class Ball:
     def __init__(self):
-        self.x, self.y, self.speed = random.randint(100, 700), 599, random.randint(1, 10)
+        self.x, self.y, self.speed = random.randint(20, 780), 599, random.randint(1, 10)
         self.image1 = load_image('ball21X21.png')
         self.image2 = load_image('ball41X41.png')
         self.sizetype = random.randint(1, 2)
