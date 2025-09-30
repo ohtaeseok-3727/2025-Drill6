@@ -54,8 +54,10 @@ class Ball:
         self.image2 = load_image('ball41X41.png')
         self.sizetype = random.randint(1, 2)
     def update(self):
-        if self.y > 70:
+        if self.y > 50:
             self.y -= self.speed
+        if self.y < 50:
+            self.y=50
     def draw(self):
         if self.sizetype == 1:
             self.image1.draw(self.x, self.y)
