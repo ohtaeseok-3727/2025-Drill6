@@ -64,28 +64,30 @@ class Ball:
 
 def reset_world():
     global running
-    global  world
+    global  world, balls
     world = []
     running = True
     grass=Grass()
     boy = Boy()
     zombie = Zombie()
-    ball = Ball()
+    balls = [Ball() for i in range(20)]
     world.append(grass)
     world.append(boy)
     world.append(zombie)
-    world.append(ball)
 
 def update_world():
     for game_object in world:
         game_object.update()
+    for ball in balls:
+        ball.update()
     pass
 
 def render_world():
     clear_canvas()
     for game_object in world:
         game_object.draw()
-
+    for ball in balls:
+        ball.draw()
     update_canvas()
 
 open_canvas(World_w, World_h)
